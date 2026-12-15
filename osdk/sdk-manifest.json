@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-aburi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAburi",
+  "ontologySha256": "3af0258bafe71f082c6e6c2772b2b511e7b3ab40f3fba419fcb62c12055c82b1",
+  "ontologyMetadataSha256": "1739961a324d68dd4652a29c0840c7684e80d5f7a71077e1fe66dee3a24a7158",
+  "sdkTreeSha256": "1a1865308c990ba3c15880021d58640cf7b8e1ed72c2834feba309a4d14f6ebe",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "79e1dc69b94891617018dcbda75314dcded8ea753c80147472418426124b5108"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ee30bf70cb98030838b75eea74ccc74a2d5d942adadeebf138f95e0375d94ba4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c8ab31b929834d649e55e94cc0c32519cf3746d8edca944ba330862298ddab01"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDatomEntry.ts",
+      "sha256": "d88a574a2f0e9137ebd2319cea43081f783d91f4e8573417cf300775f8646e6f"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "c4decc4abb695a533124127dce66fa31393db7af99a24c5651816b77009990c4"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestConsentedExport.ts",
+      "sha256": "1c2b12d01524ecd8ca14f07b87769a32de6a1d51900c24ee3043fd1f22c00460"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestSeedTracker.ts",
+      "sha256": "abb3d094d9aff726c0d9743b7ce933d4a4d0cbb9a7caacb4959061e0722b8d8f"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionSocialPostState.ts",
+      "sha256": "bd748c12476ea66d265d677e0428a0bff194244169f55985583a02f6face912e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "94c89e2a9001735458e7f69081f4995fb21577804cfe24b702a90b80efb1c577"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "443c6a67a45a2aa3482c38f39abcafc203b414f2c16a1e698beee6b272713174"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "abf9a7ece761aebd922cfeb1acd6f6aaf3846150b94e93bf887a092e1d9cd709"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEntry.ts",
+      "sha256": "47c998b8aac6c77378591bc75120a685ef2550563c88ccbc3cac49b2666360ac"
+    },
+    {
+      "path": "sdk/ontology/objects/ExposureRecord.ts",
+      "sha256": "1a38b21140df1fd2eaebbe98b1795560345224579e45453d9630e55c4e0344cb"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityProfile.ts",
+      "sha256": "d044c249fedabd9b4459e76dbadbbf4acf8eb93cdaaedb5871133021055c364c"
+    },
+    {
+      "path": "sdk/ontology/objects/SeedTrackerExposure.ts",
+      "sha256": "034ce573770d7998006f68aa1d9dae71a54f2bfeda113bb126efbc4caa34b823"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPostExposure.ts",
+      "sha256": "dba6fc5e3381a72a74edce595b6ede259c0c6256c4a417a71edcefee94dc8f67"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
