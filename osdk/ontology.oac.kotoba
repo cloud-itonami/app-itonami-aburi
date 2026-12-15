@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-aburi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aburitrackingexposureobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-aburi")
+  (:iri-base "https://itonami.cloud/ns/aburi-tracking-exposure-observatory#")
+
+  (class :aburi-tracking-exposure-observatory/ExposureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/exposureType :aburi-tracking-exposure-observatory/observedAt :aburi-tracking-exposure-observatory/consentScope :aburi-tracking-exposure-observatory/isConsented :aburi-tracking-exposure-observatory/catalogueReference])
+    (:invariant "No property in ExposureRecord may contain a raw identifier, credential, or PII value; all fields must reference structure or consented scope")
+    (:meaning "Invariant enforcer ensuring that only exposure structure is stored, never credentials or raw identifiers."))
+
+  (class :aburi-tracking-exposure-observatory/IdentityProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/didIdentifier :aburi-tracking-exposure-observatory/profileCreatedAt :aburi-tracking-exposure-observatory/isVerified :aburi-tracking-exposure-observatory/journalPath])
+    (:invariant "Every ExposureRecord must have a linked IdentityProfile where isConsented is true and consentScope matches the record's consentScope.")
+    (:meaning "Validates that every ExposureRecord is linked to an IdentityProfile whose consent scope covers the export."))
+
+  (class :aburi-tracking-exposure-observatory/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/reportGeneratedAt :aburi-tracking-exposure-observatory/totalExposureCount :aburi-tracking-exposure-observatory/coverageRatio :aburi-tracking-exposure-observatory/isComplete])
+    (:invariant "Once a DatomEntry has isRetracted set to true, no further property changes are permitted; retraction is irreversible.")
+    (:meaning "Ensures that emitted datoms are append-only and retraction is the only mutation path."))
+
+  (class :aburi-tracking-exposure-observatory/SocialPostExposure
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/postReference :aburi-tracking-exposure-observatory/stateMachineState :aburi-tracking-exposure-observatory/transitionedAt :aburi-tracking-exposure-observatory/isAutomated])
+    (:invariant "All ExposureRecords linked to a given IdentityProfile must share the same didIdentifier; cross-profile linkage is prohibited.")
+    (:meaning "Enforces that the observatory only inspects the member's own data and never profiles another person."))
+
+  (class :aburi-tracking-exposure-observatory/DatomEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/datomAttribute :aburi-tracking-exposure-observatory/datomValue :aburi-tracking-exposure-observatory/emittedAt :aburi-tracking-exposure-observatory/isRetracted])
+    (:invariant "Every SeedTrackerExposure must have isRepresentative set to true and catalogueVersion must match the current canonical catalogue version.")
+    (:meaning "Validates that seed tracker entries used for coverage analysis are drawn from the canonical representative catalogue."))
+
+  (class :aburi-tracking-exposure-observatory/SeedTrackerExposure
+    (:extends [:kotoba/Resource])
+    (:implements [:aburi-tracking-exposure-observatory/DomainGovernedArtifact])
+    (:primary-key :aburi-tracking-exposure-observatory/entityId)
+    (:required [:aburi-tracking-exposure-observatory/entityId :aburi-tracking-exposure-observatory/trackerCategory :aburi-tracking-exposure-observatory/catalogueVersion :aburi-tracking-exposure-observatory/isRepresentative :aburi-tracking-exposure-observatory/ingestedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A representative seed entry from the public catalogue used for exposure comparison and coverage analysis."))
+
+  (relation :aburi-tracking-exposure-observatory/identityProfileHasExposureRecord
+    (:from :aburi-tracking-exposure-observatory/IdentityProfile)
+    (:to :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:foreign-key :aburi-tracking-exposure-observatory/entityId))
+
+  (relation :aburi-tracking-exposure-observatory/exposureRecordHasDatomEntry
+    (:from :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:to :aburi-tracking-exposure-observatory/DatomEntry)
+    (:foreign-key :aburi-tracking-exposure-observatory/entityId))
+
+  (relation :aburi-tracking-exposure-observatory/coverageReportReferencesExposureRecord
+    (:from :aburi-tracking-exposure-observatory/CoverageReport)
+    (:to :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:foreign-key :aburi-tracking-exposure-observatory/entityId))
+
+  (relation :aburi-tracking-exposure-observatory/seedTrackerExposureMapsToExposureRecord
+    (:from :aburi-tracking-exposure-observatory/SeedTrackerExposure)
+    (:to :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:foreign-key :aburi-tracking-exposure-observatory/entityId))
+
+  (relation :aburi-tracking-exposure-observatory/socialPostExposureBelongsToExposureRecord
+    (:from :aburi-tracking-exposure-observatory/SocialPostExposure)
+    (:to :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:foreign-key :aburi-tracking-exposure-observatory/entityId))
+
+  (action :aburi-tracking-exposure-observatory/ingest-consented-export
+    (:target :aburi-tracking-exposure-observatory/ExposureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a member's consented local export file, creating exposure records from the parsed tracking data without storing raw identifiers."))
+
+  (action :aburi-tracking-exposure-observatory/generate-coverage-report
+    (:target :aburi-tracking-exposure-observatory/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data."))
+
+  (action :aburi-tracking-exposure-observatory/emit-datom-entry
+    (:target :aburi-tracking-exposure-observatory/DatomEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data."))
+
+  (action :aburi-tracking-exposure-observatory/transition-social-post-state
+    (:target :aburi-tracking-exposure-observatory/SocialPostExposure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance the social post state machine to the next state based on detected tracking activity in the member's exports."))
+
+  (action :aburi-tracking-exposure-observatory/ingest-seed-tracker
+    (:target :aburi-tracking-exposure-observatory/SeedTrackerExposure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a representative seed tracker entry from the public catalogue for use in coverage analysis."))
+
+)
