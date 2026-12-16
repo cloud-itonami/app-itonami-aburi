@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     coverageRatio: {
       displayName: 'CoverageRatio';
       multiplicity: false;
@@ -47,8 +53,14 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
-    isComplete: {
-      displayName: 'IsComplete';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportComplete: {
+      displayName: 'ReportComplete';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -58,6 +70,12 @@ export namespace generateCoverageReport {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalExposureCount: {
       displayName: 'TotalExposureCount';
@@ -80,9 +98,11 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data.
+   * Generate an aggregated coverage report across all exposure records, identity profiles, and seed trackers.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly coverageRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,9 +115,13 @@ export namespace generateCoverageReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reportComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly reportGeneratedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalExposureCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +133,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data.
+     * Generate an aggregated coverage report across all exposure records, identity profiles, and seed trackers.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -124,20 +148,23 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data.
+ * Generate an aggregated coverage report across all exposure records, identity profiles, and seed trackers.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} coverageRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reportComplete]
  * @param {ActionParam.PrimitiveType<"timestamp">} reportGeneratedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalExposureCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace generateCoverageReport {
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: "Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data.";
+    description: 'Generate an aggregated coverage report across all exposure records, identity profiles, and seed trackers.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {

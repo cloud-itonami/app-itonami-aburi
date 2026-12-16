@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitDatomEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,6 +29,18 @@ export namespace emitDatomEntry {
       nullable: false;
       type: 'string';
     };
+    datomEmittedAt: {
+      displayName: 'DatomEmittedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    datomValidated: {
+      displayName: 'DatomValidated';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     datomValue: {
       displayName: 'DatomValue';
       multiplicity: false;
@@ -34,12 +52,6 @@ export namespace emitDatomEntry {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emittedAt: {
-      displayName: 'EmittedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,11 +71,17 @@ export namespace emitDatomEntry {
       nullable: false;
       type: 'string';
     };
-    isRetracted: {
-      displayName: 'IsRetracted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,18 +98,22 @@ export namespace emitDatomEntry {
   };
 
   /**
-   * Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data.
+   * Emit a new datom entry from the analysis pipeline, binding validation digest to execution mode.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly datomAttribute: ActionParam.PrimitiveType<'string'>;
 
+    readonly datomEmittedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly datomValidated?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly datomValue: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -99,7 +121,9 @@ export namespace emitDatomEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRetracted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace emitDatomEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data.
+     * Emit a new datom entry from the analysis pipeline, binding validation digest to execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitDatomEntry.Params,
@@ -124,28 +148,31 @@ export namespace emitDatomEntry {
 }
 
 /**
- * Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data.
+ * Emit a new datom entry from the analysis pipeline, binding validation digest to execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} datomAttribute
+ * @param {ActionParam.PrimitiveType<"timestamp">} datomEmittedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [datomValidated]
  * @param {ActionParam.PrimitiveType<"string">} datomValue
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} emittedAt
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRetracted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitDatomEntry extends ActionDefinition<emitDatomEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitDatomEntry';
-    description: "Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data.";
+    description: 'Emit a new datom entry from the analysis pipeline, binding validation digest to execution mode.';
     displayName: 'Emit Datom Entry';
     modifiedEntities: {
       DatomEntry: {

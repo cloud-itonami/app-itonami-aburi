@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExposureRecord } from './ExposureRecord.js';
+import type { SocialPostExposure } from './SocialPostExposure.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace DatomEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomAttribute'
+    | 'datomEmittedAt'
+    | 'datomValidated'
     | 'datomValue'
     | 'egressPermitted'
-    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRetracted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly exposureRecord: $SingleLinkAccessor<ExposureRecord>;
+    readonly socialPostExposure: $SingleLinkAccessor<SocialPostExposure>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,18 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
+     *   display name: 'DatomEmittedAt'
+     */
+    readonly datomEmittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomValidated'
+     */
+    readonly datomValidated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'DatomValue'
      */
     readonly datomValue: $PropType['string'] | undefined;
@@ -58,12 +79,6 @@ export namespace DatomEntry {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmittedAt'
-     */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsRetracted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRetracted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     strictProps: DatomEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEntry';
-    description: "A datom emitted by the datom_emit method, representing a single fact in the observatory's knowledge graph.";
+    description: 'Individual datom emitted by the observatory during analysis, representing a single fact in the exposure graph.';
     displayName: 'Datom Entry';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposureRecord: $ObjectMetadata.Link<ExposureRecord, false>;
+      socialPostExposure: $ObjectMetadata.Link<SocialPostExposure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +193,18 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DatomEmittedAt'
+       */
+      datomEmittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomValidated'
+       */
+      datomValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'DatomValue'
        */
       datomValue: $PropertyDef<'string', 'nullable', 'single'>;
@@ -175,12 +214,6 @@ export interface DatomEntry extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmittedAt'
-       */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +235,15 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRetracted'
+       *   display name: 'OntologyVerificationState'
        */
-      isRetracted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

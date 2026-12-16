@@ -2,10 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IdentityProfile } from './IdentityProfile.js';
-import type { DatomEntry } from './DatomEntry.js';
-import type { CoverageReport } from './CoverageReport.js';
 import type { SeedTrackerExposure } from './SeedTrackerExposure.js';
 import type { SocialPostExposure } from './SocialPostExposure.js';
+import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,40 +20,35 @@ import type {
 
 export namespace ExposureRecord {
   export type PropertyKeys =
-    | 'catalogueReference'
-    | 'consentScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'exposureType'
+    | 'exposureDetectedAt'
+    | 'exposureResolved'
+    | 'exposureSeverity'
+    | 'exposureSource'
     | 'governanceStatus'
-    | 'isConsented'
-    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly coverageReport: $SingleLinkAccessor<CoverageReport>;
-    readonly datomEntries: DatomEntry.ObjectSet;
     readonly identityProfile: $SingleLinkAccessor<IdentityProfile>;
-    readonly seedTrackerExposure: $SingleLinkAccessor<SeedTrackerExposure>;
-    readonly socialPostExposures: $SingleLinkAccessor<SocialPostExposure>;
+    readonly seedTrackerExposures: SeedTrackerExposure.ObjectSet;
+    readonly socialPostExposures: SocialPostExposure.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogueReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogueReference: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentScope'
-     */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +76,27 @@ export namespace ExposureRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExposureType'
+     *   display name: 'ExposureDetectedAt'
      */
-    readonly exposureType: $PropType['string'] | undefined;
+    readonly exposureDetectedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExposureResolved'
+     */
+    readonly exposureResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExposureSeverity'
+     */
+    readonly exposureSeverity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExposureSource'
+     */
+    readonly exposureSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +106,15 @@ export namespace ExposureRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsented'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isConsented: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +157,7 @@ export interface ExposureRecord extends $ObjectTypeDefinition {
     strictProps: ExposureRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExposureRecord';
-    description: 'A single tracking exposure event derived from a consented local export, capturing the structure of what was observed without storing raw identifiers.';
+    description: 'Structural representation of a tracking exposure event derived from consented exports or public catalogue data.';
     displayName: 'Exposure Record';
     icon: {
       type: 'blueprint';
@@ -154,17 +166,16 @@ export interface ExposureRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coverageReport: $ObjectMetadata.Link<CoverageReport, false>;
-      datomEntries: $ObjectMetadata.Link<DatomEntry, true>;
       identityProfile: $ObjectMetadata.Link<IdentityProfile, false>;
-      seedTrackerExposure: $ObjectMetadata.Link<SeedTrackerExposure, false>;
-      socialPostExposures: $ObjectMetadata.Link<SocialPostExposure, false>;
+      seedTrackerExposures: $ObjectMetadata.Link<SeedTrackerExposure, true>;
+      socialPostExposures: $ObjectMetadata.Link<SocialPostExposure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,15 +184,9 @@ export interface ExposureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogueReference'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogueReference: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentScope'
-       */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +214,27 @@ export interface ExposureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExposureType'
+       *   display name: 'ExposureDetectedAt'
        */
-      exposureType: $PropertyDef<'string', 'nullable', 'single'>;
+      exposureDetectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExposureResolved'
+       */
+      exposureResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExposureSeverity'
+       */
+      exposureSeverity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExposureSource'
+       */
+      exposureSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +244,15 @@ export interface ExposureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsented'
+       *   display name: 'OntologyVerificationState'
        */
-      isConsented: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

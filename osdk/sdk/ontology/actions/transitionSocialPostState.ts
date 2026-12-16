@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionSocialPostState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,41 @@ export namespace transitionSocialPostState {
       nullable: false;
       type: 'string';
     };
-    isAutomated: {
-      displayName: 'IsAutomated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postFlaggedForReview: {
+      displayName: 'PostFlaggedForReview';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    postReference: {
-      displayName: 'PostReference';
+    postState: {
+      displayName: 'PostState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    stateMachineState: {
-      displayName: 'StateMachineState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    transitionedAt: {
-      displayName: 'TransitionedAt';
+    postTransitionedAt: {
+      displayName: 'PostTransitionedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    postVisibility: {
+      displayName: 'PostVisibility';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace transitionSocialPostState {
   };
 
   /**
-   * Advance the social post state machine to the next state based on detected tracking activity in the member's exports.
+   * Advance the social post state machine to the next valid state, enforcing transition rules defined in the state machine.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace transitionSocialPostState {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAutomated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly postReference: ActionParam.PrimitiveType<'string'>;
+    readonly postFlaggedForReview?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly stateMachineState: ActionParam.PrimitiveType<'string'>;
+    readonly postState: ActionParam.PrimitiveType<'string'>;
 
-    readonly transitionedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly postTransitionedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly postVisibility: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace transitionSocialPostState {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance the social post state machine to the next state based on detected tracking activity in the member's exports.
+     * Advance the social post state machine to the next valid state, enforcing transition rules defined in the state machine.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionSocialPostState.Params,
@@ -124,28 +148,31 @@ export namespace transitionSocialPostState {
 }
 
 /**
- * Advance the social post state machine to the next state based on detected tracking activity in the member's exports.
+ * Advance the social post state machine to the next valid state, enforcing transition rules defined in the state machine.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAutomated]
- * @param {ActionParam.PrimitiveType<"string">} postReference
- * @param {ActionParam.PrimitiveType<"string">} stateMachineState
- * @param {ActionParam.PrimitiveType<"timestamp">} transitionedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [postFlaggedForReview]
+ * @param {ActionParam.PrimitiveType<"string">} postState
+ * @param {ActionParam.PrimitiveType<"timestamp">} postTransitionedAt
+ * @param {ActionParam.PrimitiveType<"string">} postVisibility
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface transitionSocialPostState extends ActionDefinition<transitionSocialPostState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionSocialPostState';
-    description: "Advance the social post state machine to the next state based on detected tracking activity in the member's exports.";
+    description: 'Advance the social post state machine to the next valid state, enforcing transition rules defined in the state machine.';
     displayName: 'Transition Social Post State';
     modifiedEntities: {
       SocialPostExposure: {

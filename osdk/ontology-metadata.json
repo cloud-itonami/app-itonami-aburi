@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-datom-entry": {
       "apiName": "emit-datom-entry",
-      "description": "Invoke the datom_emit method to emit a new datom into the observatory's knowledge graph based on analyzed exposure data.",
+      "description": "Emit a new datom entry from the analysis pipeline, binding validation digest to execution mode.",
       "displayName": "Emit Datom Entry",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,6 +38,24 @@
           "required": true,
           "typeClasses": []
         },
+        "datomEmittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DatomEmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "datomValidated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DatomValidated",
+          "required": false,
+          "typeClasses": []
+        },
         "datomValue": {
           "dataType": {
             "type": "string"
@@ -44,15 +71,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "emittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +145,21 @@
             }
           }
         },
-        "isRetracted": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsRetracted",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Run the coverage_report method to produce an aggregated report comparing the member's consented exports against representative catalogue data.",
+      "description": "Generate an aggregated coverage report across all exposure records, identity profiles, and seed trackers.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "coverageRatio": {
           "dataType": {
             "type": "double"
@@ -267,12 +303,21 @@
             }
           }
         },
-        "isComplete": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsComplete",
+          "displayName": "ReportComplete",
           "required": false,
           "typeClasses": []
         },
@@ -283,6 +328,15 @@
           "description": "",
           "displayName": "ReportGeneratedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalExposureCount": {
@@ -318,21 +372,21 @@
     },
     "ingest-consented-export": {
       "apiName": "ingest-consented-export",
-      "description": "Ingest a member's consented local export file, creating exposure records from the parsed tracking data without storing raw identifiers.",
+      "description": "Ingest a consented local export to create or update an identity profile, validating DID document hash and consent scope.",
       "displayName": "Ingest Consented Export",
       "operations": [
         {
-          "objectTypeApiName": "ExposureRecord",
+          "objectTypeApiName": "IdentityProfile",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "catalogueReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogueReference",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -351,6 +405,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didDocumentHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidDocumentHash",
           "required": true,
           "typeClasses": []
         },
@@ -399,15 +462,6 @@
             }
           }
         },
-        "exposureType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExposureType",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,22 +497,40 @@
             }
           }
         },
-        "isConsented": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "profileActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConsented",
+          "displayName": "ProfileActive",
           "required": false,
           "typeClasses": []
         },
-        "observedAt": {
+        "profileCreatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "ProfileCreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +557,7 @@
     },
     "ingest-seed-tracker": {
       "apiName": "ingest-seed-tracker",
-      "description": "Ingest a representative seed tracker entry from the public catalogue for use in coverage analysis.",
+      "description": "Ingest a representative seed tracker entry from the public catalogue for baseline comparison.",
       "displayName": "Ingest Seed Tracker",
       "operations": [
         {
@@ -494,12 +566,21 @@
         }
       ],
       "parameters": {
-        "catalogueVersion": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogueVersion",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogueEntryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CatalogueEntryCount",
           "required": true,
           "typeClasses": []
         },
@@ -592,22 +673,40 @@
             }
           }
         },
-        "ingestedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "seedIngestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestedAt",
-          "required": false,
+          "displayName": "SeedIngestedAt",
+          "required": true,
           "typeClasses": []
         },
-        "isRepresentative": {
+        "seedVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRepresentative",
-          "required": true,
+          "displayName": "SeedVerified",
+          "required": false,
           "typeClasses": []
         },
         "trackerCategory": {
@@ -643,7 +742,7 @@
     },
     "transition-social-post-state": {
       "apiName": "transition-social-post-state",
-      "description": "Advance the social post state machine to the next state based on detected tracking activity in the member's exports.",
+      "description": "Advance the social post state machine to the next valid state, enforcing transition rules defined in the state machine.",
       "displayName": "Transition Social Post State",
       "operations": [
         {
@@ -652,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,40 +849,58 @@
             }
           }
         },
-        "isAutomated": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postFlaggedForReview": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAutomated",
+          "displayName": "PostFlaggedForReview",
           "required": false,
           "typeClasses": []
         },
-        "postReference": {
+        "postState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostReference",
+          "displayName": "PostState",
           "required": true,
           "typeClasses": []
         },
-        "stateMachineState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StateMachineState",
-          "required": true,
-          "typeClasses": []
-        },
-        "transitionedAt": {
+        "postTransitionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TransitionedAt",
+          "displayName": "PostTransitionedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "postVisibility": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostVisibility",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -802,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-aburi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,10 +1039,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedExposureRecords",
+          "apiName": "exposureRecords",
           "cardinality": "MANY",
-          "displayName": "referencedExposureRecords",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-references-exposure-record.ExposureRecord",
+          "displayName": "exposureRecords",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-aggregates-exposure-records.ExposureRecord",
           "objectTypeApiName": "ExposureRecord",
           "status": "ACTIVE"
         }
@@ -933,7 +1051,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "An aggregated report summarizing tracking exposure coverage across a member's consented exports and representative catalogue data.",
+        "description": "Aggregated coverage report summarizing exposure analysis results across identity profiles, trackers, and social posts.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1061,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "coverageRatio": {
             "dataType": {
               "type": "double"
@@ -1015,12 +1145,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.CoverageReport.isComplete",
+            "displayName": "ReportComplete",
+            "rid": "ri.CoverageReport.reportComplete",
             "status": {
               "type": "active"
             },
@@ -1033,6 +1175,18 @@
             },
             "displayName": "ReportGeneratedAt",
             "rid": "ri.CoverageReport.reportGeneratedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1239,7 @@
     "DatomEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,12 +1248,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "exposureRecord",
+          "apiName": "socialPostExposure",
           "cardinality": "ONE",
-          "displayName": "exposureRecord",
+          "displayName": "socialPostExposure",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExposureRecord.exposure-record-has-datom-entry.DatomEntry",
-          "objectTypeApiName": "ExposureRecord",
+          "linkTypeRid": "ri.SocialPostExposure.social-post-exposure-emits-datom-entry.DatomEntry",
+          "objectTypeApiName": "SocialPostExposure",
           "status": "ACTIVE"
         }
       ],
@@ -1107,7 +1261,7 @@
         "aliases": [],
         "apiName": "DatomEntry",
         "datasources": [],
-        "description": "A datom emitted by the datom_emit method, representing a single fact in the observatory's knowledge graph.",
+        "description": "Individual datom emitted by the observatory during analysis, representing a single fact in the exposure graph.",
         "displayName": "Datom Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1117,6 +1271,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1141,6 +1307,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "datomEmittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DatomEmittedAt",
+            "rid": "ri.DatomEntry.datomEmittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomValidated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DatomValidated",
+            "rid": "ri.DatomEntry.datomValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "datomValue": {
             "dataType": {
               "type": "string"
@@ -1159,18 +1349,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DatomEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EmittedAt",
-            "rid": "ri.DatomEntry.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1213,12 +1391,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRetracted": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRetracted",
-            "rid": "ri.DatomEntry.isRetracted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1259,7 +1449,7 @@
     "ExposureRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1277,11 +1467,19 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "datomEntries",
+          "apiName": "seedTrackerExposures",
           "cardinality": "MANY",
-          "displayName": "datomEntries",
-          "linkTypeRid": "ri.ExposureRecord.exposure-record-has-datom-entry.DatomEntry",
-          "objectTypeApiName": "DatomEntry",
+          "displayName": "seedTrackerExposures",
+          "linkTypeRid": "ri.ExposureRecord.exposure-record-references-seed-tracker.SeedTrackerExposure",
+          "objectTypeApiName": "SeedTrackerExposure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "socialPostExposures",
+          "cardinality": "MANY",
+          "displayName": "socialPostExposures",
+          "linkTypeRid": "ri.ExposureRecord.exposure-record-linked-to-social-post.SocialPostExposure",
+          "objectTypeApiName": "SocialPostExposure",
           "status": "ACTIVE"
         },
         {
@@ -1289,26 +1487,8 @@
           "cardinality": "ONE",
           "displayName": "coverageReport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-references-exposure-record.ExposureRecord",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-aggregates-exposure-records.ExposureRecord",
           "objectTypeApiName": "CoverageReport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "seedTrackerExposure",
-          "cardinality": "ONE",
-          "displayName": "seedTrackerExposure",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeedTrackerExposure.seed-tracker-exposure-maps-to-exposure-record.ExposureRecord",
-          "objectTypeApiName": "SeedTrackerExposure",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "socialPostExposures",
-          "cardinality": "ONE",
-          "displayName": "socialPostExposures",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPostExposure.social-post-exposure-belongs-to-exposure-record.ExposureRecord",
-          "objectTypeApiName": "SocialPostExposure",
           "status": "ACTIVE"
         }
       ],
@@ -1316,7 +1496,7 @@
         "aliases": [],
         "apiName": "ExposureRecord",
         "datasources": [],
-        "description": "A single tracking exposure event derived from a consented local export, capturing the structure of what was observed without storing raw identifiers.",
+        "description": "Structural representation of a tracking exposure event derived from consented exports or public catalogue data.",
         "displayName": "Exposure Record",
         "icon": {
           "color": "#2D72D2",
@@ -1326,24 +1506,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogueReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogueReference",
-            "rid": "ri.ExposureRecord.catalogueReference",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConsentScope",
-            "rid": "ri.ExposureRecord.consentScope",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExposureRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1398,12 +1566,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposureType": {
+          "exposureDetectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExposureDetectedAt",
+            "rid": "ri.ExposureRecord.exposureDetectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "exposureResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ExposureResolved",
+            "rid": "ri.ExposureRecord.exposureResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "exposureSeverity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ExposureSeverity",
+            "rid": "ri.ExposureRecord.exposureSeverity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "exposureSource": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExposureType",
-            "rid": "ri.ExposureRecord.exposureType",
+            "displayName": "ExposureSource",
+            "rid": "ri.ExposureRecord.exposureSource",
             "status": {
               "type": "active"
             },
@@ -1422,24 +1626,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConsented": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsConsented",
-            "rid": "ri.ExposureRecord.isConsented",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExposureRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ObservedAt",
-            "rid": "ri.ExposureRecord.observedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExposureRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1480,7 +1684,7 @@
     "IdentityProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1495,13 +1699,31 @@
           "linkTypeRid": "ri.IdentityProfile.identity-profile-has-exposure-record.ExposureRecord",
           "objectTypeApiName": "ExposureRecord",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aburi-tracking-exposure-to-repository-anchor.IdentityProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aburi-tracking-exposure-to-canonical-parent.IdentityProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "IdentityProfile",
         "datasources": [],
-        "description": "A member's DID-based identity profile used to scope exposure inspection to their own consented data.",
+        "description": "Consented identity profile derived from DID documents; stores structural metadata only, never raw credentials or identifiers.",
         "displayName": "Identity Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1511,6 +1733,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdentityProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentScope",
+            "rid": "ri.IdentityProfile.consentScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1523,12 +1769,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didIdentifier": {
+          "didDocumentHash": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DidIdentifier",
-            "rid": "ri.IdentityProfile.didIdentifier",
+            "displayName": "DidDocumentHash",
+            "rid": "ri.IdentityProfile.didDocumentHash",
             "status": {
               "type": "active"
             },
@@ -1583,24 +1829,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.IdentityProfile.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdentityProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "journalPath": {
+          "profileActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "JournalPath",
-            "rid": "ri.IdentityProfile.journalPath",
+            "displayName": "ProfileActive",
+            "rid": "ri.IdentityProfile.profileActive",
             "status": {
               "type": "active"
             },
@@ -1613,6 +1859,18 @@
             },
             "displayName": "ProfileCreatedAt",
             "rid": "ri.IdentityProfile.profileCreatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdentityProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1653,7 +1911,7 @@
     "SeedTrackerExposure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1662,10 +1920,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "matchedExposureRecords",
-          "cardinality": "MANY",
-          "displayName": "matchedExposureRecords",
-          "linkTypeRid": "ri.SeedTrackerExposure.seed-tracker-exposure-maps-to-exposure-record.ExposureRecord",
+          "apiName": "exposureRecord",
+          "cardinality": "ONE",
+          "displayName": "exposureRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ExposureRecord.exposure-record-references-seed-tracker.SeedTrackerExposure",
           "objectTypeApiName": "ExposureRecord",
           "status": "ACTIVE"
         }
@@ -1674,7 +1933,7 @@
         "aliases": [],
         "apiName": "SeedTrackerExposure",
         "datasources": [],
-        "description": "A representative seed entry from the public catalogue used for exposure comparison and coverage analysis.",
+        "description": "Representative seed tracker exposure entry from the public catalogue, used as a baseline for comparison.",
         "displayName": "Seed Tracker Exposure",
         "icon": {
           "color": "#2D72D2",
@@ -1684,12 +1943,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogueVersion": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogueVersion",
-            "rid": "ri.SeedTrackerExposure.catalogueVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeedTrackerExposure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogueEntryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CatalogueEntryCount",
+            "rid": "ri.SeedTrackerExposure.catalogueEntryCount",
             "status": {
               "type": "active"
             },
@@ -1756,24 +2027,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.SeedTrackerExposure.ingestedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeedTrackerExposure.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRepresentative": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeedTrackerExposure.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedIngestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SeedIngestedAt",
+            "rid": "ri.SeedTrackerExposure.seedIngestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRepresentative",
-            "rid": "ri.SeedTrackerExposure.isRepresentative",
+            "displayName": "SeedVerified",
+            "rid": "ri.SeedTrackerExposure.seedVerified",
             "status": {
               "type": "active"
             },
@@ -1826,7 +2121,7 @@
     "SocialPostExposure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,11 +2130,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentExposureRecord",
-          "cardinality": "MANY",
-          "displayName": "parentExposureRecord",
-          "linkTypeRid": "ri.SocialPostExposure.social-post-exposure-belongs-to-exposure-record.ExposureRecord",
+          "apiName": "exposureRecord",
+          "cardinality": "ONE",
+          "displayName": "exposureRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ExposureRecord.exposure-record-linked-to-social-post.SocialPostExposure",
           "objectTypeApiName": "ExposureRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "datomEntries",
+          "cardinality": "MANY",
+          "displayName": "datomEntries",
+          "linkTypeRid": "ri.SocialPostExposure.social-post-exposure-emits-datom-entry.DatomEntry",
+          "objectTypeApiName": "DatomEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2151,7 @@
         "aliases": [],
         "apiName": "SocialPostExposure",
         "datasources": [],
-        "description": "A tracking exposure event specifically associated with social media posts, tracked via the state machine in the social_post cell.",
+        "description": "Exposure event linked to a social post state machine transition, tracking how personal data surfaces in public social contexts.",
         "displayName": "Social Post Exposure",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2161,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPostExposure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,48 +2233,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPostExposure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postFlaggedForReview": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAutomated",
-            "rid": "ri.SocialPostExposure.isAutomated",
+            "displayName": "PostFlaggedForReview",
+            "rid": "ri.SocialPostExposure.postFlaggedForReview",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postReference": {
+          "postState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostReference",
-            "rid": "ri.SocialPostExposure.postReference",
+            "displayName": "PostState",
+            "rid": "ri.SocialPostExposure.postState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachineState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StateMachineState",
-            "rid": "ri.SocialPostExposure.stateMachineState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transitionedAt": {
+          "postTransitionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TransitionedAt",
-            "rid": "ri.SocialPostExposure.transitionedAt",
+            "displayName": "PostTransitionedAt",
+            "rid": "ri.SocialPostExposure.postTransitionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postVisibility": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostVisibility",
+            "rid": "ri.SocialPostExposure.postVisibility",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPostExposure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aburiTrackingExposureGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "aburiTrackingExposureGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aburi-tracking-exposure-to-repository-anchor.IdentityProfile",
+          "objectTypeApiName": "IdentityProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aburiTrackingExposureDomainItems",
+          "cardinality": "MANY",
+          "displayName": "aburiTrackingExposureDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aburi-tracking-exposure-to-canonical-parent.IdentityProfile",
+          "objectTypeApiName": "IdentityProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAburi",
-    "description": "Ontology for inspecting personal tracking exposure from consented local exports and representative public catalogue data, storing exposure structure without credentials or raw identifiers.",
+    "description": "Etzhayyim observatory ontology for inspecting personal tracking exposure from consented local exports and representative public catalogue data, storing exposure structure without credentials or raw id",
     "displayName": "Aburi Tracking Exposure Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-aburi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
