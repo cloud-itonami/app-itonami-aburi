@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ExposureRecord } from './ExposureRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +19,40 @@ import type {
 
 export namespace IdentityProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'consentScope'
     | 'createdAt'
-    | 'didIdentifier'
+    | 'didDocumentHash'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'journalPath'
+    | 'ontologyVerificationState'
+    | 'profileActive'
     | 'profileCreatedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly exposureRecords: ExposureRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentScope'
+     */
+    readonly consentScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +62,9 @@ export namespace IdentityProfile {
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
+     *   display name: 'DidDocumentHash'
      */
-    readonly didIdentifier: $PropType['string'] | undefined;
+    readonly didDocumentHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +92,27 @@ export namespace IdentityProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JournalPath'
+     *   display name: 'ProfileActive'
      */
-    readonly journalPath: $PropType['string'] | undefined;
+    readonly profileActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProfileCreatedAt'
      */
     readonly profileCreatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +155,7 @@ export interface IdentityProfile extends $ObjectTypeDefinition {
     strictProps: IdentityProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentityProfile';
-    description: "A member's DID-based identity profile used to scope exposure inspection to their own consented data.";
+    description: 'Consented identity profile derived from DID documents; stores structural metadata only, never raw credentials or identifiers.';
     displayName: 'Identity Profile';
     icon: {
       type: 'blueprint';
@@ -139,18 +164,32 @@ export interface IdentityProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       exposureRecords: $ObjectMetadata.Link<ExposureRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentScope'
+       */
+      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +199,9 @@ export interface IdentityProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
+       *   display name: 'DidDocumentHash'
        */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      didDocumentHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +229,27 @@ export interface IdentityProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JournalPath'
+       *   display name: 'ProfileActive'
        */
-      journalPath: $PropertyDef<'string', 'nullable', 'single'>;
+      profileActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProfileCreatedAt'
        */
       profileCreatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,29 +17,38 @@ import type {
 
 export namespace SeedTrackerExposure {
   export type PropertyKeys =
-    | 'catalogueVersion'
+    | 'canonicalTargetId'
+    | 'catalogueEntryCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestedAt'
-    | 'isRepresentative'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'seedIngestedAt'
+    | 'seedVerified'
     | 'trackerCategory'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchedExposureRecords: ExposureRecord.ObjectSet;
+    readonly exposureRecord: $SingleLinkAccessor<ExposureRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogueVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogueVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogueEntryCount'
+     */
+    readonly catalogueEntryCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +82,27 @@ export namespace SeedTrackerExposure {
     /**
      *   property status: active
      *
-     *   display name: 'IngestedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRepresentative'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isRepresentative: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeedIngestedAt'
+     */
+    readonly seedIngestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeedVerified'
+     */
+    readonly seedVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SeedTrackerExposure extends $ObjectTypeDefinition {
     strictProps: SeedTrackerExposure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeedTrackerExposure';
-    description: 'A representative seed entry from the public catalogue used for exposure comparison and coverage analysis.';
+    description: 'Representative seed tracker exposure entry from the public catalogue, used as a baseline for comparison.';
     displayName: 'Seed Tracker Exposure';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface SeedTrackerExposure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchedExposureRecords: $ObjectMetadata.Link<ExposureRecord, true>;
+      exposureRecord: $ObjectMetadata.Link<ExposureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface SeedTrackerExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogueVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogueVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogueEntryCount'
+       */
+      catalogueEntryCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +217,27 @@ export interface SeedTrackerExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRepresentative'
+       *   display name: 'RepositoryAnchorId'
        */
-      isRepresentative: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeedIngestedAt'
+       */
+      seedIngestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeedVerified'
+       */
+      seedVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ExposureRecord } from './ExposureRecord.js';
+import type { DatomEntry } from './DatomEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace SocialPostExposure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'postReference'
-    | 'stateMachineState'
-    | 'transitionedAt'
+    | 'ontologyVerificationState'
+    | 'postFlaggedForReview'
+    | 'postState'
+    | 'postTransitionedAt'
+    | 'postVisibility'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentExposureRecord: ExposureRecord.ObjectSet;
+    readonly datomEntries: DatomEntry.ObjectSet;
+    readonly exposureRecord: $SingleLinkAccessor<ExposureRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +78,39 @@ export namespace SocialPostExposure {
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostReference'
+     *   display name: 'PostFlaggedForReview'
      */
-    readonly postReference: $PropType['string'] | undefined;
+    readonly postFlaggedForReview: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineState'
+     *   display name: 'PostState'
      */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly postState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitionedAt'
+     *   display name: 'PostTransitionedAt'
      */
-    readonly transitionedAt: $PropType['timestamp'] | undefined;
+    readonly postTransitionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostVisibility'
+     */
+    readonly postVisibility: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface SocialPostExposure extends $ObjectTypeDefinition {
     strictProps: SocialPostExposure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPostExposure';
-    description: 'A tracking exposure event specifically associated with social media posts, tracked via the state machine in the social_post cell.';
+    description: 'Exposure event linked to a social post state machine transition, tracking how personal data surfaces in public social contexts.';
     displayName: 'Social Post Exposure';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface SocialPostExposure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentExposureRecord: $ObjectMetadata.Link<ExposureRecord, true>;
+      datomEntries: $ObjectMetadata.Link<DatomEntry, true>;
+      exposureRecord: $ObjectMetadata.Link<ExposureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +214,39 @@ export interface SocialPostExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'OntologyVerificationState'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostReference'
+       *   display name: 'PostFlaggedForReview'
        */
-      postReference: $PropertyDef<'string', 'nullable', 'single'>;
+      postFlaggedForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineState'
+       *   display name: 'PostState'
        */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      postState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitionedAt'
+       *   display name: 'PostTransitionedAt'
        */
-      transitionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      postTransitionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostVisibility'
+       */
+      postVisibility: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

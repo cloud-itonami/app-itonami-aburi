@@ -14,7 +14,9 @@ export {
   CoverageReport,
   DatomEntry,
   ExposureRecord,
+  RepositoryAnchor,
   IdentityProfile,
+  SekaiShushuDomain,
   SeedTrackerExposure,
   SocialPostExposure,
 } from './ontology/objects.js';
